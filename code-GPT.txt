@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Sécur • Apprendre la Cybersécurité</title>
+    <meta name="description" content="Apprends la cybersécurité de manière sécurisée et légale avec My Little Sécur. Guides, outils et ressources pour débutants et passionnés.">
+    <style>
+        :root {
+            --bg-light: rgba(255, 255, 255, 0.95);
+            --bg-dark: rgba(10, 20, 35, 0.85);
+
+            --text-light: #333;
+            --text-dark: #e5eaff;
+
+            --card-light: #f0f4f8;
+            --card-dark: #1a2333;
+
+            --accent: #1e3a8a;
+            --accent-hover: #4169e1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        body.dark {
+            background: #0a0f18;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: rgba(10, 42, 67, 0.85);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(13, 53, 93, 0.95);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav .menu {
+            display: flex;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Toggle Dark Mode */
+        .toggle-theme {
+            cursor: pointer;
+            padding: 8px 15px;
+            background: #ffd700;
+            color: #000;
+            border-radius: 6px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .toggle-theme:hover {
+            background: #ffea7f;
+        }
+
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: white;
+            margin: 4px;
+            border-radius: 2px;
+        }
+
+        /* Sections */
+        section {
+            background: var(--bg-light);
+            margin: 30px auto;
+            padding: 25px;
+            max-width: 950px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: 0.4s;
+            animation: fadeInUp 1s ease;
+        }
+
+        body.dark section {
+            background: var(--bg-dark);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--accent);
+        }
+
+        h3 {
+            margin-top: 15px;
+        }
+
+        /* Cards */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--card-light);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1 1 calc(50% - 20px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        body.dark .card {
+            background: var(--card-dark);
+            color: var(--text-dark);
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            margin-top: 10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            background: rgba(13, 53, 93, 0.95);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav .menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Little Sécur</h1>
+    <p>Ton espace pour apprendre la cybersécurité — en toute sécurité et légalité.</p>
+</header>
+
+<nav>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="menu">
+        <a href="#bases">Bases</a>
+        <a href="#protection">Sécurité</a>
+        <a href="#outils">Outils</a>
+        <a href="#ressources">Ressources</a>
+    </div>
+
+    <div class="toggle-theme" onclick="toggleTheme()">🌙 Mode sombre</div>
+</nav>
+
+<section id="bases">
+    <h2>Les bases de la cybersécurité</h2>
+    <p>Confidentialité, Intégrité, Disponibilité : les trois piliers fondamentaux.</p>
+    <a href="#outils" class="btn">Découvrir les outils</a>
+</section>
+
+<section id="protection">
+    <h2>Protection personnelle</h2>
+    <ul>
+        <li>Créer des mots de passe robustes.</li>
+        <li>Utiliser un gestionnaire de mots de passe.</li>
+        <li>Mettre à jour son système.</li>
+        <li>Activer la 2FA.</li>
+        <li>Éviter les liens suspects.</li>
+    </ul>
+</section>
+
+<section id="outils">
+    <h2>Outils légaux pour apprendre</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Wireshark</h3>
+            <p>Analyse du trafic réseau en lecture seule.</p>
+            <a class="btn" href="#">Détails</a>
+        </div>
+        <div class="card">
+            <h3>Bitwarden</h3>
+            <p>Gestion sécurisée de mots de passe.</p>
+            <a class="btn" href="#">Détails</a>
+        </div>
+        <div class="card">
+            <h3>VeraCrypt</h3>
+            <p>Chiffrement de données puissant et libre.</p>
+            <a class="btn" href="#">Détails</a>
+        </div>
+        <div class="card">
+            <h3>Linux</h3>
+            <p>Un système idéal pour apprendre et pratiquer.</p>
+            <a class="btn" href="#">Détails</a>
+        </div>
+    </div>
+</section>
+
+<section id="ressources">
+    <h2>Ressources d’apprentissage</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>MOOC SecNumAcademie</h3>
+            <p>La formation officielle de l’ANSSI.</p>
+            <a class="btn" href="#">Accéder</a>
+        </div>
+        <div class="card">
+            <h3>Livres</h3>
+            <p>Bibliothèque de ressources fiables.</p>
+            <a class="btn" href="#">Voir</a>
+        </div>
+        <div class="card">
+            <h3>Chaînes YouTube</h3>
+            <p>Vidéos pédagogiques orientées défense.</p>
+            <a class="btn" href="#">Regarder</a>
+        </div>
+        <div class="card">
+            <h3>Actualités</h3>
+            <p>Reste informé des menaces et nouveautés.</p>
+            <a class="btn" href="#">Lire</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    My Little Sécur © 2025 — Apprentissage légal et responsable
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.querySelector('.menu').classList.toggle('active');
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+
+        document.querySelector('.toggle-theme').textContent =
+            document.body.classList.contains('dark') ?
+            "☀️ Mode clair" :
+            "🌙 Mode sombre";
+    }
+</script>
+
+</body>
+</html>
